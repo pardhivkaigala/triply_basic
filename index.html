@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIPLY | Explore India</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">✦ TRIPLY<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore India</a>
+        <a href="#planner">Trip Planner</a>
+        <a href="#budget">Budget</a>
+        <a href="#mytrips">My Trips</a>
+    </nav>
+
+    <a href="#planner" class="nav-button">Plan a Trip ↗</a>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="tagline">DISCOVER INDIA DIFFERENTLY</span>
+
+        <h1>Your next<br>
+            great journey<br>
+            <span>starts here.</span>
+        </h1>
+
+        <p>
+            Explore beautiful destinations, discover hidden places
+            and plan unforgettable journeys across India.
+        </p>
+
+        <a href="#explore" class="primary-btn">
+            Explore Destinations →
+        </a>
+    </div>
+
+    <div class="hero-search">
+
+        <div>
+            <label>WHERE TO?</label>
+            <input type="text" id="destinationSearch"
+                   placeholder="Search destinations...">
+        </div>
+
+        <div>
+            <label>TRAVEL STYLE</label>
+            <select id="styleSearch">
+                <option value="all">All experiences</option>
+                <option value="mountains">Mountains</option>
+                <option value="beach">Beaches</option>
+                <option value="heritage">Heritage</option>
+                <option value="nature">Nature</option>
+            </select>
+        </div>
+
+        <button onclick="searchPlaces()">Find Places →</button>
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro section">
+    <div>
+        <span class="section-tag">TRAVEL MORE. WORRY LESS.</span>
+        <h2>Find your kind<br>of <span>somewhere.</span></h2>
+    </div>
+
+    <p>
+        From peaceful mountain villages to beautiful beaches and
+        historic cities, India has something for every traveller.
+        Find your destination and create a journey that fits your budget.
+    </p>
+</section>
+
+<!-- EXPLORE SECTION -->
+
+<section class="explore section" id="explore">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-tag">EXPLORE INDIA</span>
+            <h2>Places worth<br><span>the journey.</span></h2>
+        </div>
+
+        <p>
+            Find inspiration for your next escape.
+            Choose your favourite travel experience.
+        </p>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" data-filter="all">All Places</button>
+        <button class="filter" data-filter="mountains">Mountains</button>
+        <button class="filter" data-filter="beach">Beaches</button>
+        <button class="filter" data-filter="heritage">Heritage</button>
+        <button class="filter" data-filter="nature">Nature</button>
+    </div>
+
+    <div class="destination-grid" id="destinationGrid">
+
+        <article class="destination-card large"
+                 data-category="mountains"
+                 data-name="manali">
+            <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85"
+                 alt="Manali mountains">
+
+            <div class="card-info">
+                <span>HIMACHAL PRADESH</span>
+                <h3>Manali</h3>
+                <p>Mountain escapes and peaceful views.</p>
+                <strong>₹₹ · Moderate budget</strong>
+            </div>
+
+            <button class="save-btn" aria-label="Save Manali">♡</button>
+        </article>
+
+        <article class="destination-card"
+                 data-category="beach"
+                 data-name="goa">
+            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85"
+                 alt="Goa beach">
+
+            <div class="card-info">
+                <span>WESTERN COAST</span>
+                <h3>Goa</h3>
+                <p>Beaches and coastal experiences.</p>
+                <strong>₹₹ · Moderate budget</strong>
+            </div>
+
+            <button class="save-btn" aria-label="Save Goa">♡</button>
+        </article>
+
+        <article class="destination-card"
+                 data-category="heritage"
+                 data-name="jaipur">
+            <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=900&q=85"
+                 alt="Jaipur heritage">
+
+            <div class="card-info">
+                <span>RAJASTHAN</span>
+                <h3>Jaipur</h3>
+                <p>History, architecture and culture.</p>
+                <strong>₹₹ · Moderate budget</strong>
+            </div>
+
+            <button class="save-btn" aria-label="Save Jaipur">♡</button>
+        </article>
+
+        <article class="destination-card"
+                 data-category="nature"
+                 data-name="munnar">
+            <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=900&q=85"
+                 alt="Munnar tea gardens">
+
+            <div class="card-info">
+                <span>KERALA</span>
+                <h3>Munnar</h3>
+                <p>Tea gardens and green landscapes.</p>
+                <strong>₹₹ · Moderate budget</strong>
+            </div>
+
+            <button class="save-btn" aria-label="Save Munnar">♡</button>
+        </article>
+
+    </div>
+
+    <p id="resultMessage" class="result-message"></p>
+
+</section>
+
+<!-- TRIP PLANNER -->
+
+<section class="planner section" id="planner">
+
+    <div class="planner-image"></div>
+
+    <div class="planner-content">
+
+        <span class="section-tag">CREATE YOUR JOURNEY</span>
+
+        <h2>Every journey<br>has a <span>story.</span></h2>
+
+        <p>
+            Create your own travel itinerary based on your destination,
+            travel duration and preferred experience.
+        </p>
+
+        <form id="plannerForm">
+
+            <label>Destination</label>
+            <input type="text" id="planDestination"
+                   placeholder="Enter destination" required>
+
+            <div class="form-row">
+
+                <div>
+                    <label>Travel Days</label>
+                    <select id="planDays">
+                        <option value="2">2 Days</option>
+                        <option value="3" selected>3 Days</option>
+                        <option value="4">4 Days</option>
+                        <option value="5">5 Days</option>
+                        <option value="7">7 Days</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Travel Style</label>
+                    <select id="planStyle">
+                        <option>Balanced</option>
+                        <option>Adventure</option>
+                        <option>Relaxed</option>
+                        <option>Culture</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Generate My Trip →
+            </button>
+
+        </form>
+
+        <div id="itineraryOutput"></div>
+
+    </div>
+
+</section>
+
+<!-- BUDGET CALCULATOR -->
+
+<section class="budget section" id="budget">
+
+    <div class="budget-description">
+        <span class="section-tag">SMART TRAVEL PLANNING</span>
+
+        <h2>Travel better.<br><span>Spend smarter.</span></h2>
+
+        <p>
+            Calculate your estimated travel expenses before
+            starting your journey.
+        </p>
+    </div>
+
+    <div class="calculator">
+
+        <h3>Travel Budget Calculator</h3>
+
+        <div class="range-control">
+            <label>Number of Travellers</label>
+            <strong id="peopleValue">2</strong>
+            <input type="range" id="people"
+                   min="1" max="10" value="2">
+        </div>
+
+        <div class="range-control">
+            <label>Number of Days</label>
+            <strong id="daysValue">4</strong>
+            <input type="range" id="days"
+                   min="1" max="14" value="4">
+        </div>
+
+        <div class="range-control">
+            <label>Accommodation per Person / Night</label>
+            <strong id="stayValue">₹1,500</strong>
+            <input type="range" id="stay"
+                   min="500" max="6000"
+                   step="250" value="1500">
+        </div>
+
+        <div class="range-control">
+            <label>Food & Local Travel per Person / Day</label>
+            <strong id="dailyValue">₹900</strong>
+            <input type="range" id="daily"
+                   min="300" max="3000"
+                   step="100" value="900">
+        </div>
+
+        <div class="total-budget">
+            <span>ESTIMATED TOTAL BUDGET</span>
+            <h2 id="totalBudget">₹19,200</h2>
+            <p>Excludes travel to destination.</p>
+        </div>
+
+        <div class="breakdown">
+            <p>Accommodation <strong id="stayTotal">₹12,000</strong></p>
+            <p>Food & Local Travel <strong id="dailyTotal">₹7,200</strong></p>
+        </div>
+
+        <small class="disclaimer">
+            These are illustrative estimates, not live travel prices.
+        </small>
+
+    </div>
+
+</section>
+
+<!-- MY TRIPS -->
+
+<section class="mytrips section" id="mytrips">
+
+    <div>
+        <span class="section-tag">YOUR TRAVEL COLLECTION</span>
+        <h2>My <span>Trips.</span></h2>
+        <p>Keep your travel ideas organised in one place.</p>
+    </div>
+
+    <div id="savedTrips" class="saved-trips">
+        <p>No saved trips yet. Generate an itinerary to get started.</p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <a href="#home" class="logo">✦ TRIPLY<span>.</span></a>
+    <p>Explore more. Experience more. Travel more.</p>
+    <p>© 2026 TRIPLY. All rights reserved.</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
